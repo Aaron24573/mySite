@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>張皓瑜 Hao-Yu Chang｜從荷蘭 ICT 到海洋外場，走向數據與 AI 資安</title>
+    <style>
+        /* =========================================
+           1. 設計系統與色彩變數 (支援深淺色模式切換)
+           ========================================= */
+        :root {
+            /* 深色模式預設 (海洋科技與資安感) */
+            --bg-primary: #07111e;
+            --bg-secondary: #0d1d33;
+            --bg-card: rgba(16, 36, 61, 0.72);
+            --bg-card-hover: rgba(22, 48, 82, 0.9);
+            --text-primary: #f0f6fc;
+            --text-secondary: #9cb3c9;
+            --text-muted: #6e88a3;
+            --accent-cyan: #22d3ee;
+            --accent-blue: #3b82f6;
+            --accent-teal: #14b8a6;
+            --border-color: rgba(56, 189, 248, 0.18);
+            --nav-bg: rgba(7, 17, 30, 0.85);
+            --shadow-glow: 0 8px 32px rgba(0, 0, 0, 0.35);
+            --badge-bg: rgba(34, 211, 238, 0.12);
+            --badge-text: #67e8f9;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f4f7fb;
+            --bg-secondary: #e8eef5;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f8fbff;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --accent-cyan: #0284c7;
+            --accent-blue: #1d4ed8;
+            --accent-teal: #0f766e;
+            --border-color: rgba(15, 23, 42, 0.1);
+            --nav-bg: rgba(244, 247, 251, 0.88);
+            --shadow-glow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            --badge-bg: rgba(2, 132, 199, 0.1);
+            --badge-text: #0369a1;
+        }
+
+        /* =========================================
+           2. 基礎重設與排版
+           ========================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.75;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        /* 背景科技網格與海洋光暈裝飾 */
+        .bg-decoration {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 65%, rgba(59, 130, 246, 0.1) 0%, transparent 45%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+        }
+
+        [data-theme="light"] .bg-decoration {
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(2, 132, 199, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 65%, rgba(20, 184, 166, 0.08) 0%, transparent 45%),
+                linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* =========================================
+           3. 導覽列 (行動版優先 + 桌面橫向)
+           ========================================= */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.3s ease;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 0.02em;
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 1.75rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: color 0.2s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-cyan);
+        }
+
+        .icon-btn {
+            background: var(--badge-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* 語言切換按鈕 */
+        .lang-btn {
+            background: var(--badge-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            height: 40px;
+            padding: 0 0.8rem;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* BGM 播放中視覺狀態 */
+        .icon-btn.playing {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            box-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
+        }
+
+        /* 手機版展開選單 */
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 1.25rem 1.5rem;
+            gap: 0.75rem;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            padding: 0.65rem 0.75rem;
+            border-radius: 8px;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: background 0.2s ease;
+        }
+
+        .mobile-menu a:hover {
+            background: var(--badge-bg);
+            color: var(--accent-cyan);
+        }
+
+        /* =========================================
+           4. Hero 主視覺區塊
+           ========================================= */
+        .hero {
+            padding: 6.5rem 0 3.5rem;
+            min-height: 82vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.25rem;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-portrait-wrap {
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-portrait-frame {
+            position: relative;
+            width: min(290px, 78vw);
+            aspect-ratio: 4 / 5;
+            border-radius: 24px;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue), var(--accent-teal));
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 18px;
+            display: block;
+            background-color: var(--bg-secondary);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            border: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-teal);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(20, 184, 166, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
+        }
+
+        .hero-title {
+            font-size: clamp(1.9rem, 5vw, 3.25rem);
+            line-height: 1.25;
+            font-weight: 800;
+            margin-bottom: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.2vw, 1.15rem);
+            color: var(--text-secondary);
+            max-width: 720px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            border: none;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(34, 211, 238, 0.28);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(34, 211, 238, 0.38);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* 關鍵數據摘要列 */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.9rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.1rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .stat-value {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* =========================================
+           5. 通用區塊標題與卡片
+           ========================================= */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            margin-bottom: 2.25rem;
+        }
+
+        .section-kicker {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-cyan);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .section-divider {
+            width: 56px;
+            height: 4px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-teal));
+            margin-top: 0.85rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-glow);
+            backdrop-filter: blur(10px);
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(34, 211, 238, 0.45);
+            background: var(--bg-card-hover);
+            transform: translateY(-3px);
+        }
+
+        /* 身份背景排版 */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .prose p {
+            color: var(--text-secondary);
+            margin-bottom: 1.15rem;
+            font-size: 1rem;
+        }
+
+        .prose p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* 學歷與培訓時間軸卡片 */
+        .timeline-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 1.25rem;
+            border-left: 2px solid var(--border-color);
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -6px;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+        }
+
+        .timeline-item h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+            color: var(--text-primary);
+        }
+
+        .timeline-item p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* 職責貢獻 Grid */
+        .exp-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--badge-bg);
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.15rem;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            border: 1px solid var(--border-color);
+            font-weight: 500;
+        }
+
+        /* 三階段進度指示 */
+        .phase-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .phase-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        [data-theme="light"] .phase-step {
+            background: rgba(15, 23, 42, 0.03);
+        }
+
+        .phase-num {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            background: var(--accent-cyan);
+            color: #07111e;
+            font-weight: 800;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        [data-theme="light"] .phase-num {
+            color: #ffffff;
+        }
+
+        .phase-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .phase-text strong {
+            color: var(--text-primary);
+            display: block;
+        }
+
+        /* 專業技能 Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        /* 學習過程作品集 Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .portfolio-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .portfolio-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .status-pill {
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(20, 184, 166, 0.16);
+            color: var(--accent-teal);
+            border: 1px solid rgba(20, 184, 166, 0.35);
+            white-space: nowrap;
+        }
+
+        .portfolio-type {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .portfolio-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 1.25rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            transition: gap 0.2s ease, opacity 0.2s ease;
+        }
+
+        .portfolio-link:hover {
+            gap: 0.65rem;
+            opacity: 0.9;
+        }
+
+        /* 聯絡區塊 CTA */
+        .contact-box {
+            background: linear-gradient(135deg, rgba(16, 36, 61, 0.95), rgba(13, 48, 72, 0.95));
+            border: 1px solid rgba(34, 211, 238, 0.35);
+            border-radius: 22px;
+            padding: 2rem 1.5rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        [data-theme="light"] .contact-box {
+            background: linear-gradient(135deg, #ffffff, #e6f4fa);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 0.95rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+        }
+
+        textarea.form-control {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        /* 頁尾 */
+        footer {
+            padding: 2.5rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+
+        /* 捲動淡入動畫 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 自訂通知提示框 (替代 alert) */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--accent-cyan);
+            padding: 0.85rem 1.4rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            font-size: 0.92rem;
+            font-weight: 500;
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* =========================================
+           6. 響應式斷點 (平板與桌面版)
+           ========================================= */
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 2rem;
+            }
+
+            .nav-links {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: none;
+            }
+
+            .hero {
+                padding: 7.5rem 0 4.5rem;
+            }
+
+            .hero-layout {
+                grid-template-columns: 1.35fr 0.85fr;
+                gap: 3rem;
+            }
+
+            .hero-portrait-frame {
+                width: 100%;
+                max-width: 340px;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .about-grid {
+                grid-template-columns: 1.35fr 1fr;
+                gap: 2rem;
+            }
+
+            .exp-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* 4 項作品採用 2x2 對稱排版，閱讀更舒適 */
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-box {
+                padding: 2.75rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1.1fr 1fr;
+                gap: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景視覺裝飾 -->
+    <div class="bg-decoration" aria-hidden="true"></div>
+
+    <!-- 導覽列 -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#top" class="brand">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span data-i18n="brand">張皓瑜｜Hao-Yu</span>
+            </a>
+
+            <!-- 桌面版導覽連結 -->
+            <nav class="nav-links" aria-label="主導覽">
+                <a href="#about" data-i18n="nav_about">身份背景</a>
+                <a href="#experience" data-i18n="nav_exp">外場與專案</a>
+                <a href="#portfolio" data-i18n="nav_portfolio">學習過程作品</a>
+                <a href="#skills" data-i18n="nav_skills">專業技能</a>
+                <a href="#contact" data-i18n="nav_contact">聯繫合作</a>
+            </nav>
+
+            <!-- 功能按鈕 -->
+            <div class="nav-controls">
+                <button id="bgmToggle" class="icon-btn" type="button" aria-label="播放 / 暫停背景音樂" title="播放 / 暫停背景音樂" aria-pressed="false">
+                    <svg id="bgmIconOff" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                    <svg id="bgmIconOn" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                </button>
+                <button id="langToggle" class="lang-btn" type="button" aria-label="切換語言 / Switch Language" title="切換中文 / 英文">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span id="langLabel">EN</span>
+                </button>
+                <button id="themeToggle" class="icon-btn" type="button" aria-label="切換深淺色主題" title="切換深淺色主題">
+                    <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 行動版摺疊選單 -->
+        <nav id="mobileMenu" class="mobile-menu" aria-label="行動版導覽">
+            <a href="#about" data-i18n="nav_about">身份背景</a>
+            <a href="#experience" data-i18n="nav_exp_mobile">職責貢獻與專案</a>
+            <a href="#portfolio" data-i18n="nav_portfolio">學習過程作品</a>
+            <a href="#skills" data-i18n="nav_skills_mobile">專業技能與特質</a>
+            <a href="#contact" data-i18n="nav_contact">聯繫合作</a>
+        </nav>
+    </header>
+
+    <main id="top">
+        <!-- Hero 主視覺區塊 -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-layout">
+                    <div>
+                        <div class="hero-badge">
+                            <span class="pulse-dot" aria-hidden="true"></span>
+                            <span data-i18n="hero_badge">2026–2027 雙軌實戰培訓中｜開放職缺與專案交流</span>
+                        </div>
+
+                        <h1 class="hero-title" data-i18n-html="hero_title">
+                            從荷蘭 ICT 到海洋外場，<br>
+                            走向 <span class="gradient-text">數據與 AI 資安</span>
+                        </h1>
+
+                        <p class="hero-subtitle" data-i18n-html="hero_subtitle">
+                            我是<strong>張皓瑜</strong>，一位擅長邏輯拆解與深度專注的跨域技術學習者。結合資訊系統架構思維與海上外場數據採集實務，正持續朝 AI 資安、數據分析與實務系統開發邁進。
+                        </p>
+
+                        <div class="hero-actions" style="margin-bottom: 0;">
+                            <a href="#contact" class="btn btn-primary">
+                                <span data-i18n="hero_cta_primary">聯繫我 / 合作交流</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </a>
+                            <a href="#experience" class="btn btn-secondary">
+                                <span data-i18n="hero_cta_secondary">探索外場與專案佈局</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-portrait-wrap">
+                        <div class="hero-portrait-frame">
+                            <img
+                                src="https://img.ai365.fans/cdn-cgi/image/width=1400,quality=90,format=auto/artworks/70ca59d9-a084-42de-85aa-8a210b8ddb6d/hkvinpiivjq.jpeg"
+                                alt="張皓瑜形象照"
+                                loading="eager"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x750/0d1d33/22d3ee?text=Hao-Yu+Chang';"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" data-i18n="stat1_val">3 年</div>
+                        <div class="stat-label" data-i18n-html="stat1_label">荷蘭 Fontys ICT<br>系統與資料流向訓練</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" data-i18n="stat2_val">184 hr</div>
+                        <div class="stat-label" data-i18n-html="stat2_label">工研院企業 AI 資安<br>防護實戰人才養成班</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" data-i18n="stat3_val">15 hr/週</div>
+                        <div class="stat-label" data-i18n-html="stat3_label">業師指導資料科學<br>專案實戰密集投入</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">IELTS 6.0</div>
+                        <div class="stat-label" data-i18n-html="stat4_label">加拿大英語進修<br>與海事安全專業認證</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊一：身份背景 -->
+        <section id="about" class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Identity & Background</span>
+                    <h2 class="section-title" data-i18n="about_title">身份背景｜從荷蘭 ICT 到海洋外場，走向數據與 AI 資安</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="card prose">
+                        <p data-i18n-html="about_p1">
+                            我是<span class="highlight">張皓瑜</span>，一位擅長邏輯拆解與深度專注的跨域技術學習者。求學歷程橫跨資訊工程與海洋管理——曾在荷蘭 <span class="highlight">Fontys University of Applied Sciences</span> 修習三年 ICT，培養出對程式系統架構與資料流向的敏銳度；返台後於<span class="highlight">國立高雄科技大學</span>完成海洋休閒管理學位，並具備加拿大英語進修背景（<span class="highlight">IELTS 6.0</span>）與海事安全專業認證。
+                        </p>
+                        <p data-i18n-html="about_p2">
+                            目前正透過雙軌密集培訓，將過去的技術底盤與實務觀察轉化為即戰力：一方面參與工研院 184 小時<span class="highlight">「企業 AI 資安防護實戰人才養成班」</span>，另一方面每週額外投入 15 小時於業師指導的<span class="highlight">資料科學專案實戰</span>，持續朝 AI 資安、數據分析與實務系統開發邁進。
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title" style="margin-bottom: 1.25rem;" data-i18n="timeline_heading">學習與跨域軌跡</h3>
+                        <div class="timeline-list">
+                            <div class="timeline-item">
+                                <h4 data-i18n="tl1_title">工研院 & 業師雙軌培訓 (2026–2027)</h4>
+                                <p data-i18n="tl1_desc">184 小時 AI 資安防護實戰 + 每週 15 小時資料科學專案開發。</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 data-i18n="tl2_title">國立高雄科技大學｜海洋休閒管理</h4>
+                                <p data-i18n="tl2_desc">完成學位，並取得海事安全相關專業認證與外場實務經驗。</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 data-i18n="tl3_title">荷蘭 Fontys University of Applied Sciences</h4>
+                                <p data-i18n="tl3_desc">修習三年 ICT，建立紮實的軟體系統架構與資料流程邏輯基礎。</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 data-i18n="tl4_title">加拿大英語進修</h4>
+                                <p data-i18n="tl4_desc">具備國際視野與英文技術文件閱讀能力（IELTS 6.0）。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊二：職責貢獻與進行中專案 -->
+        <section id="experience" class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Contribution & Projects</span>
+                    <h2 class="section-title" data-i18n="exp_title">職責貢獻｜外場數據視野與進行中的專案實踐</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="exp-grid">
+                    <!-- 海事探測與外場實務歷練 -->
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"></circle><line x1="12" y1="22" x2="12" y2="8"></line><path d="M5 12H2a10 10 0 0 0 20 0h-3"></path></svg>
+                        </div>
+                        <h3 class="card-title" data-i18n-html="exp1_title">海事探測與外場實務歷練<br><span style="font-size: 0.92rem; color: var(--accent-cyan); font-weight: 600;">臺灣環海探測技術 EGST／新臺馬輪</span></h3>
+                        <p style="color: var(--text-secondary); font-size: 0.97rem;" data-i18n="exp1_desc">
+                            擔任實習工程師與海上服務實習生期間，實地參與海上外場作業流程，近距離接觸精密探測儀器的架設維護與海上數據採集現場。這段經歷讓我比一般純軟體背景的新人，更理解實體設備限制、現場作業環境與真實數據從採集到落地的痛點。
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag" data-i18n="exp1_t1">精密探測儀器架設</span>
+                            <span class="tag" data-i18n="exp1_t2">海上數據採集現場</span>
+                            <span class="tag" data-i18n="exp1_t3">真實數據落地思維</span>
+                        </div>
+                    </article>
+
+                    <!-- 雙軌實戰作品佈局 -->
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="exp2_title">雙軌實戰作品佈局（2026–2027）</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.97rem;" data-i18n="exp2_desc">
+                            正同步推進兩項技術產出：於工研院培訓中進行 AI 輔助資安專案開發與 POC 原型實作；在業師專案軌道中，依序完成三大階段作品，並計畫結合海洋領域題材，打造具備實務價值的數據分析工具。
+                        </p>
+
+                        <div class="phase-steps">
+                            <div class="phase-step">
+                                <span class="phase-num">1</span>
+                                <div class="phase-text" data-i18n-html="phase1">
+                                    <strong>資料收集與資料庫（爬蟲）</strong>
+                                    自動化蒐集與建立結構化資料儲存架構
+                                </div>
+                            </div>
+                            <div class="phase-step">
+                                <span class="phase-num">2</span>
+                                <div class="phase-text" data-i18n-html="phase2">
+                                    <strong>結構化數據分析</strong>
+                                    資料清洗、探索性分析與關鍵指標洞察
+                                </div>
+                            </div>
+                            <div class="phase-step">
+                                <span class="phase-num">3</span>
+                                <div class="phase-text" data-i18n-html="phase3">
+                                    <strong>資料科學應用系統</strong>
+                                    結合海洋領域題材，落地具備實務價值的分析工具
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊：學習過程作品 -->
+        <section id="portfolio" class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Learning Projects</span>
+                    <h2 class="section-title" data-i18n="pf_title">學習過程作品</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="portfolio-grid">
+                    <!-- 作品 1 -->
+                    <article class="card portfolio-card">
+                        <div>
+                            <div class="portfolio-meta">
+                                <span class="portfolio-type" data-i18n="pf1_type">遊戲輔助工具</span>
+                                <span class="status-pill" data-i18n="pf1_pill">作品 01</span>
+                            </div>
+                            <h3 class="card-title" data-i18n="pf1_title">POE2全能小幫手</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.94rem;" data-i18n="pf1_desc">
+                                針對《流亡黯道 2》玩家設計的實用輔助工具，整合常用查詢、計算與資訊整理功能，提升遊戲體驗與操作效率。
+                            </p>
+                            <div class="tag-row">
+                                <span class="tag" data-i18n="pf1_t1">工具開發</span>
+                                <span class="tag" data-i18n="pf1_t2">資訊整合</span>
+                                <span class="tag" data-i18n="pf1_t3">介面設計</span>
+                            </div>
+                        </div>
+                        <a href="https://ai365.fans/artwork.html?id=b14bd487-dcf1-4e6c-8f9c-80c1eccb6327" target="_blank" rel="noopener noreferrer" class="portfolio-link">
+                            <span data-i18n="pf_link">前往作品頁面</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </article>
+
+                    <!-- 作品 2 -->
+                    <article class="card portfolio-card">
+                        <div>
+                            <div class="portfolio-meta">
+                                <span class="portfolio-type" data-i18n="pf2_type">網路監控與視覺化</span>
+                                <span class="status-pill" data-i18n="pf2_pill">作品 02</span>
+                            </div>
+                            <h3 class="card-title" data-i18n="pf2_title">穩定度與網路分析 — ASUS RT-BE82U 3D 互動式網路監控系統</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.94rem;" data-i18n="pf2_desc">
+                                結合 ASUS RT-BE82U 路由器網路狀態數據與 3D 互動視覺化介面，協助即時觀察網路穩定度、流量與異常指標。
+                            </p>
+                            <div class="tag-row">
+                                <span class="tag" data-i18n="pf2_t1">3D 互動視覺化</span>
+                                <span class="tag" data-i18n="pf2_t2">網路穩定度分析</span>
+                                <span class="tag" data-i18n="pf2_t3">監控儀表板</span>
+                            </div>
+                        </div>
+                        <a href="https://ai365.fans/artwork.html?id=d615a0d0-ad88-4be6-a230-945baa6992c3" target="_blank" rel="noopener noreferrer" class="portfolio-link">
+                            <span data-i18n="pf_link">前往作品頁面</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </article>
+
+                    <!-- 作品 3 -->
+                    <article class="card portfolio-card">
+                        <div>
+                            <div class="portfolio-meta">
+                                <span class="portfolio-type" data-i18n="pf3_type">辦公自動化</span>
+                                <span class="status-pill" data-i18n="pf3_pill">作品 03</span>
+                            </div>
+                            <h3 class="card-title" data-i18n="pf3_title">固定格式 Excel 套表與批次匯出工具</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.94rem;" data-i18n="pf3_desc">
+                                解決重複性人工報表作業痛點，支援依固定範本自動套表與批次匯出 Excel 檔案，大幅減少人工複製貼上與出錯風險。
+                            </p>
+                            <div class="tag-row">
+                                <span class="tag" data-i18n="pf3_t1">Excel 自動化</span>
+                                <span class="tag" data-i18n="pf3_t2">批次處理</span>
+                                <span class="tag" data-i18n="pf3_t3">效率提升</span>
+                            </div>
+                        </div>
+                        <a href="https://ai365.fans/artwork.html?id=78710ede-ae5e-4213-ab5a-475693fbb59c&fullscreen=1" target="_blank" rel="noopener noreferrer" class="portfolio-link">
+                            <span data-i18n="pf_link">前往作品頁面</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </article>
+
+                    <!-- 作品 4 -->
+                    <article class="card portfolio-card">
+                        <div>
+                            <div class="portfolio-meta">
+                                <span class="portfolio-type" data-i18n="pf4_type">資安與隱私防護</span>
+                                <span class="status-pill" data-i18n="pf4_pill">作品 04</span>
+                            </div>
+                            <h3 class="card-title" data-i18n="pf4_title">個資去識別化工具 (Offline PII De-identifier)</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.94rem;" data-i18n="pf4_desc">
+                                主打離線執行的個人資料去識別化工具，避免機敏資料在上傳雲端過程中外洩，兼顧資料分析需求與隱私合規安全。
+                            </p>
+                            <div class="tag-row">
+                                <span class="tag" data-i18n="pf4_t1">離線處理</span>
+                                <span class="tag" data-i18n="pf4_t2">PII 去識別化</span>
+                                <span class="tag" data-i18n="pf4_t3">資料隱私防護</span>
+                            </div>
+                        </div>
+                        <a href="https://ai365.fans/artwork.html?id=32493dbb-06d9-4aef-9f98-9cfcbaaa3b41&fullscreen=1" target="_blank" rel="noopener noreferrer" class="portfolio-link">
+                            <span data-i18n="pf_link">前往作品頁面</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊三：專業技能與工作特質 -->
+        <section id="skills" class="reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Skills & Work Style</span>
+                    <h2 class="section-title" data-i18n="skills_title">專業技能與工作特質</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- 技術基礎與程式思維 -->
+                    <div class="card">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="sk1_title">技術基礎與程式思維</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.96rem;" data-i18n="sk1_desc">
+                            具備 C++、C# 與 Python 基礎，擅長理解程式系統架構、模組拆解與資料流程邏輯。
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag">C++</span>
+                            <span class="tag">C#</span>
+                            <span class="tag">Python</span>
+                            <span class="tag" data-i18n="sk1_t4">系統架構與模組拆解</span>
+                        </div>
+                    </div>
+
+                    <!-- AI 資安與系統防護 -->
+                    <div class="card">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="sk2_title">AI 資安與系統防護（系統化培訓中）</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.96rem;" data-i18n="sk2_desc">
+                            涵蓋網路安全基礎（TCP/IP、防火牆、VPN、加密原理，對標 ISC2 CC）、AI 系統威脅建模、權限存取控制與 AI 安全治理（對標 CompTIA AI Essentials、SecAI+）、AI Agent 流程設計與專案管理。
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag" data-i18n="sk2_t1">ISC2 CC 對標</span>
+                            <span class="tag" data-i18n="sk2_t2">SecAI+ / AI 治理</span>
+                            <span class="tag" data-i18n="sk2_t3">威脅建模</span>
+                            <span class="tag" data-i18n="sk2_t4">AI Agent 流程</span>
+                        </div>
+                    </div>
+
+                    <!-- 數據工程與分析 -->
+                    <div class="card">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="sk3_title">數據工程與分析（專案實作中）</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.96rem;" data-i18n="sk3_desc">
+                            資料爬蟲與資料庫建置、資料清洗與治理、結構型資料分析與資料科學應用系統開發。
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag" data-i18n="sk3_t1">網路爬蟲</span>
+                            <span class="tag" data-i18n="sk3_t2">資料庫建置</span>
+                            <span class="tag" data-i18n="sk3_t3">資料清洗與治理</span>
+                            <span class="tag" data-i18n="sk3_t4">應用系統開發</span>
+                        </div>
+                    </div>
+
+                    <!-- 工作風格 -->
+                    <div class="card">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+                        </div>
+                        <h3 class="card-title" data-i18n="sk4_title">工作風格</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.96rem;" data-i18n="sk4_desc">
+                            邏輯清晰，能在安靜環境中長時間高度專注於複雜任務；面對未知難題時，習慣先獨立拆解問題架構，再主動與團隊或前輩討論碰撞，並融合多方觀點收斂出可行解法。
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag" data-i18n="sk4_t1">高度專注</span>
+                            <span class="tag" data-i18n="sk4_t2">獨立架構拆解</span>
+                            <span class="tag" data-i18n="sk4_t3">團隊協作收斂</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊四：聯繫與合作 -->
+        <section id="contact" class="reveal">
+            <div class="container">
+                <div class="contact-box">
+                    <div class="contact-grid">
+                        <div>
+                            <span class="section-kicker">Open for Opportunities</span>
+                            <h2 class="section-title" style="margin-bottom: 1rem;" data-i18n="ct_title">歡迎聯繫與合作交流</h2>
+                            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;" data-i18n-html="ct_desc">
+                                目前正積極尋找<strong style="color: var(--text-primary);">資安工程師（初階）</strong>、<strong style="color: var(--text-primary);">AI 資料分析／專案助理</strong>、<strong style="color: var(--text-primary);">資訊系統相關職缺</strong>，同時也歡迎<strong style="color: var(--text-primary);">資料爬蟲</strong>、<strong style="color: var(--text-primary);">數據整理</strong>或<strong style="color: var(--text-primary);">海洋相關數據分析專案</strong>的合作與交流機會，歡迎直接透過訊息聯繫。
+                            </p>
+                            <div class="tag-row">
+                                <span class="tag" data-i18n="ct_t1">資安工程師（初階）</span>
+                                <span class="tag" data-i18n="ct_t2">AI 資料分析／專案助理</span>
+                                <span class="tag" data-i18n="ct_t3">資料爬蟲與海洋數據專案</span>
+                            </div>
+                            <div style="margin-top: 1.5rem;">
+                                <a href="https://www.linkedin.com/in/aaron-undefined-706088459" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                                    </svg>
+                                    <span data-i18n="ct_linkedin">前往我的 LinkedIn</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <form id="contactForm" novalidate>
+                            <div class="form-group">
+                                <label for="senderName" data-i18n="f_name_label">您的稱呼 / 單位</label>
+                                <input type="text" id="senderName" class="form-control" placeholder="例如：王小明 / 某科技公司" data-i18n-placeholder="f_name_ph" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="senderEmail" data-i18n="f_email_label">聯絡信箱或方式</label>
+                                <input type="text" id="senderEmail" class="form-control" placeholder="例如：name@example.com" data-i18n-placeholder="f_email_ph" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="senderMessage" data-i18n="f_msg_label">訊息內容</label>
+                                <textarea id="senderMessage" class="form-control" placeholder="歡迎說明職缺內容、專案需求或交流主題..." data-i18n-placeholder="f_msg_ph" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <span data-i18n="f_submit">複製訊息並準備寄送</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p style="margin-bottom: 0.5rem;">
+                <a href="https://www.linkedin.com/in/aaron-undefined-706088459" target="_blank" rel="noopener noreferrer" style="color: var(--accent-cyan); font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                    </svg>
+                    <span>LinkedIn</span>
+                </a>
+            </p>
+            <p>© <span id="currentYear"></span> <span data-i18n="footer_text">張皓瑜 Hao-Yu Chang. 以原生 HTML / CSS / JavaScript 打造。</span></p>
+    <!-- 背景音樂 (BGM) -->
+    <audio id="bgmAudio" loop preload="none" src="https://img.ai365.fans/artworks/70ca59d9-a084-42de-85aa-8a210b8ddb6d/sf6fspv303d.mp3"></audio>
+
+    <!-- 通知提示框 -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            // 0. 多語系字典 (中文 / 英文)
+            const i18n = {
+                zh: {
+                    page_title: "張皓瑜 Hao-Yu Chang｜從荷蘭 ICT 到海洋外場，走向數據與 AI 資安",
+                    brand: "張皓瑜｜Hao-Yu",
+                    nav_about: "身份背景",
+                    nav_exp: "外場與專案",
+                    nav_exp_mobile: "職責貢獻與專案",
+                    nav_portfolio: "學習過程作品",
+                    nav_skills: "專業技能",
+                    nav_skills_mobile: "專業技能與特質",
+                    nav_contact: "聯繫合作",
+                    hero_badge: "2026–2027 雙軌實戰培訓中｜開放職缺與專案交流",
+                    hero_title: '從荷蘭 ICT 到海洋外場，<br>走向 <span class="gradient-text">數據與 AI 資安</span>',
+                    hero_subtitle: "我是<strong>張皓瑜</strong>，一位擅長邏輯拆解與深度專注的跨域技術學習者。結合資訊系統架構思維與海上外場數據採集實務，正持續朝 AI 資安、數據分析與實務系統開發邁進。",
+                    hero_cta_primary: "聯繫我 / 合作交流",
+                    hero_cta_secondary: "探索外場與專案佈局",
+                    stat1_val: "3 年",
+                    stat1_label: "荷蘭 Fontys ICT<br>系統與資料流向訓練",
+                    stat2_val: "184 hr",
+                    stat2_label: "工研院企業 AI 資安<br>防護實戰人才養成班",
+                    stat3_val: "15 hr/週",
+                    stat3_label: "業師指導資料科學<br>專案實戰密集投入",
+                    stat4_label: "加拿大英語進修<br>與海事安全專業認證",
+                    about_title: "身份背景｜從荷蘭 ICT 到海洋外場，走向數據與 AI 資安",
+                    about_p1: '我是<span class="highlight">張皓瑜</span>，一位擅長邏輯拆解與深度專注的跨域技術學習者。求學歷程橫跨資訊工程與海洋管理——曾在荷蘭 <span class="highlight">Fontys University of Applied Sciences</span> 修習三年 ICT，培養出對程式系統架構與資料流向的敏銳度；返台後於<span class="highlight">國立高雄科技大學</span>完成海洋休閒管理學位，並具備加拿大英語進修背景（<span class="highlight">IELTS 6.0</span>）與海事安全專業認證。',
+                    about_p2: '目前正透過雙軌密集培訓，將過去的技術底盤與實務觀察轉化為即戰力：一方面參與工研院 184 小時<span class="highlight">「企業 AI 資安防護實戰人才養成班」</span>，另一方面每週額外投入 15 小時於業師指導的<span class="highlight">資料科學專案實戰</span>，持續朝 AI 資安、數據分析與實務系統開發邁進。',
+                    timeline_heading: "學習與跨域軌跡",
+                    tl1_title: "工研院 & 業師雙軌培訓 (2026–2027)",
+                    tl1_desc: "184 小時 AI 資安防護實戰 + 每週 15 小時資料科學專案開發。",
+                    tl2_title: "國立高雄科技大學｜海洋休閒管理",
+                    tl2_desc: "完成學位，並取得海事安全相關專業認證與外場實務經驗。",
+                    tl3_title: "荷蘭 Fontys University of Applied Sciences",
+                    tl3_desc: "修習三年 ICT，建立紮實的軟體系統架構與資料流程邏輯基礎。",
+                    tl4_title: "加拿大英語進修",
+                    tl4_desc: "具備國際視野與英文技術文件閱讀能力（IELTS 6.0）。",
+                    exp_title: "職責貢獻｜外場數據視野與進行中的專案實踐",
+                    exp1_title: '海事探測與外場實務歷練<br><span style="font-size: 0.92rem; color: var(--accent-cyan); font-weight: 600;">臺灣環海探測技術 EGST／新臺馬輪</span>',
+                    exp1_desc: "擔任實習工程師與海上服務實習生期間，實地參與海上外場作業流程，近距離接觸精密探測儀器的架設維護與海上數據採集現場。這段經歷讓我比一般純軟體背景的新人，更理解實體設備限制、現場作業環境與真實數據從採集到落地的痛點。",
+                    exp1_t1: "精密探測儀器架設",
+                    exp1_t2: "海上數據採集現場",
+                    exp1_t3: "真實數據落地思維",
+                    exp2_title: "雙軌實戰作品佈局（2026–2027）",
+                    exp2_desc: "正同步推進兩項技術產出：於工研院培訓中進行 AI 輔助資安專案開發與 POC 原型實作；在業師專案軌道中，依序完成三大階段作品，並計畫結合海洋領域題材，打造具備實務價值的數據分析工具。",
+                    phase1: "<strong>資料收集與資料庫（爬蟲）</strong>自動化蒐集與建立結構化資料儲存架構",
+                    phase2: "<strong>結構化數據分析</strong>資料清洗、探索性分析與關鍵指標洞察",
+                    phase3: "<strong>資料科學應用系統</strong>結合海洋領域題材，落地具備實務價值的分析工具",
+                    pf_title: "學習過程作品",
+                    pf_link: "前往作品頁面",
+                    pf1_type: "遊戲輔助工具",
+                    pf1_pill: "作品 01",
+                    pf1_title: "POE2全能小幫手",
+                    pf1_desc: "針對《流亡黯道 2》玩家設計的實用輔助工具，整合常用查詢、計算與資訊整理功能，提升遊戲體驗與操作效率。",
+                    pf1_t1: "工具開發",
+                    pf1_t2: "資訊整合",
+                    pf1_t3: "介面設計",
+                    pf2_type: "網路監控與視覺化",
+                    pf2_pill: "作品 02",
+                    pf2_title: "穩定度與網路分析 — ASUS RT-BE82U 3D 互動式網路監控系統",
+                    pf2_desc: "結合 ASUS RT-BE82U 路由器網路狀態數據與 3D 互動視覺化介面，協助即時觀察網路穩定度、流量與異常指標。",
+                    pf2_t1: "3D 互動視覺化",
+                    pf2_t2: "網路穩定度分析",
+                    pf2_t3: "監控儀表板",
+                    pf3_type: "辦公自動化",
+                    pf3_pill: "作品 03",
+                    pf3_title: "固定格式 Excel 套表與批次匯出工具",
+                    pf3_desc: "解決重複性人工報表作業痛點，支援依固定範本自動套表與批次匯出 Excel 檔案，大幅減少人工複製貼上與出錯風險。",
+                    pf3_t1: "Excel 自動化",
+                    pf3_t2: "批次處理",
+                    pf3_t3: "效率提升",
+                    pf4_type: "資安與隱私防護",
+                    pf4_pill: "作品 04",
+                    pf4_title: "個資去識別化工具 (Offline PII De-identifier)",
+                    pf4_desc: "主打離線執行的個人資料去識別化工具，避免機敏資料在上傳雲端過程中外洩，兼顧資料分析需求與隱私合規安全。",
+                    pf4_t1: "離線處理",
+                    pf4_t2: "PII 去識別化",
+                    pf4_t3: "資料隱私防護",
+                    skills_title: "專業技能與工作特質",
+                    sk1_title: "技術基礎與程式思維",
+                    sk1_desc: "具備 C++、C# 與 Python 基礎，擅長理解程式系統架構、模組拆解與資料流程邏輯。",
+                    sk1_t4: "系統架構與模組拆解",
+                    sk2_title: "AI 資安與系統防護（系統化培訓中）",
+                    sk2_desc: "涵蓋網路安全基礎（TCP/IP、防火牆、VPN、加密原理，對標 ISC2 CC）、AI 系統威脅建模、權限存取控制與 AI 安全治理（對標 CompTIA AI Essentials、SecAI+）、AI Agent 流程設計與專案管理。",
+                    sk2_t1: "ISC2 CC 對標",
+                    sk2_t2: "SecAI+ / AI 治理",
+                    sk2_t3: "威脅建模",
+                    sk2_t4: "AI Agent 流程",
+                    sk3_title: "數據工程與分析（專案實作中）",
+                    sk3_desc: "資料爬蟲與資料庫建置、資料清洗與治理、結構型資料分析與資料科學應用系統開發。",
+                    sk3_t1: "網路爬蟲",
+                    sk3_t2: "資料庫建置",
+                    sk3_t3: "資料清洗與治理",
+                    sk3_t4: "應用系統開發",
+                    sk4_title: "工作風格",
+                    sk4_desc: "邏輯清晰，能在安靜環境中長時間高度專注於複雜任務；面對未知難題時，習慣先獨立拆解問題架構，再主動與團隊或前輩討論碰撞，並融合多方觀點收斂出可行解法。",
+                    sk4_t1: "高度專注",
+                    sk4_t2: "獨立架構拆解",
+                    sk4_t3: "團隊協作收斂",
+                    ct_title: "歡迎聯繫與合作交流",
+                    ct_desc: '目前正積極尋找<strong style="color: var(--text-primary);">資安工程師（初階）</strong>、<strong style="color: var(--text-primary);">AI 資料分析／專案助理</strong>、<strong style="color: var(--text-primary);">資訊系統相關職缺</strong>，同時也歡迎<strong style="color: var(--text-primary);">資料爬蟲</strong>、<strong style="color: var(--text-primary);">數據整理</strong>或<strong style="color: var(--text-primary);">海洋相關數據分析專案</strong>的合作與交流機會，歡迎直接透過訊息聯繫。',
+                    ct_t1: "資安工程師（初階）",
+                    ct_t2: "AI 資料分析／專案助理",
+                    ct_t3: "資料爬蟲與海洋數據專案",
+                    ct_linkedin: "前往我的 LinkedIn",
+                    f_name_label: "您的稱呼 / 單位",
+                    f_name_ph: "例如：王小明 / 某科技公司",
+                    f_email_label: "聯絡信箱或方式",
+                    f_email_ph: "例如：name@example.com",
+                    f_msg_label: "訊息內容",
+                    f_msg_ph: "歡迎說明職缺內容、專案需求或交流主題...",
+                    f_submit: "複製訊息並準備寄送",
+                    footer_text: "張皓瑜 Hao-Yu Chang. 以原生 HTML / CSS / JavaScript 打造。",
+                    toast_lang: "已切換為繁體中文版",
+                    toast_theme_dark: "已切換為深色海洋科技模式",
+                    toast_theme_light: "已切換為淺色清晰閱讀模式",
+                    toast_form_err: "請完整填寫稱呼、聯絡方式與訊息內容。",
+                    toast_form_ok: "訊息已複製！您可以直接貼上至 Email 或社群訊息聯繫皓瑜。",
+                    toast_form_fallback: "表單已送出，感謝您的聯繫！",
+                    toast_bgm_on: "已開啟背景音樂",
+                    toast_bgm_off: "已暫停背景音樂",
+                    toast_bgm_err: "背景音樂無法播放，請確認網址是否為有效的音訊檔。"
+                },
+                en: {
+                    page_title: "Hao-Yu Chang｜From ICT in the Netherlands to Offshore Survey, Data & AI Security",
+                    brand: "Hao-Yu Chang",
+                    nav_about: "Background",
+                    nav_exp: "Experience",
+                    nav_exp_mobile: "Experience & Projects",
+                    nav_portfolio: "Projects",
+                    nav_skills: "Skills",
+                    nav_skills_mobile: "Skills & Work Style",
+                    nav_contact: "Contact",
+                    hero_badge: "2026–2027 Dual-Track Training｜Open to Roles & Collaborations",
+                    hero_title: 'From ICT in the Netherlands to Offshore Field,<br>Moving Toward <span class="gradient-text">Data & AI Security</span>',
+                    hero_subtitle: "I'm <strong>Hao-Yu Chang</strong>, a cross-disciplinary technical learner skilled in logical breakdown and deep focus. Combining systems architecture thinking with offshore data acquisition experience, I am advancing toward AI security, data analysis, and practical system development.",
+                    hero_cta_primary: "Contact Me / Collaborate",
+                    hero_cta_secondary: "Explore Field & Project Tracks",
+                    stat1_val: "3 Yrs",
+                    stat1_label: "Fontys ICT (Netherlands)<br>Systems & Data Flow",
+                    stat2_val: "184 hrs",
+                    stat2_label: "ITRI Enterprise AI<br>Cybersecurity Bootcamp",
+                    stat3_val: "15 hrs/wk",
+                    stat3_label: "Mentor-Guided Data<br>Science Project Track",
+                    stat4_label: "English Studies in Canada<br>& Maritime Safety Cert.",
+                    about_title: "Background｜From ICT in the Netherlands to Data & AI Security",
+                    about_p1: 'I am <span class="highlight">Hao-Yu Chang</span>, a cross-disciplinary learner driven by structured logic and deep focus. My academic journey bridges IT and marine operations—I studied ICT for three years at <span class="highlight">Fontys University of Applied Sciences</span> in the Netherlands, building a strong foundation in system architecture and data flows. After returning to Taiwan, I earned a degree in Marine Leisure Management from <span class="highlight">National Kaohsiung University of Science and Technology (NKUST)</span>, complemented by English studies in Canada (<span class="highlight">IELTS 6.0</span>) and maritime safety certifications.',
+                    about_p2: 'Currently, I am converting my technical base and field insights into job-ready capabilities through dual-track intensive training: completing ITRI\'s 184-hour <span class="highlight">"Enterprise AI Cybersecurity Practical Bootcamp"</span> while dedicating 15 additional hours per week to mentor-guided <span class="highlight">data science project development</span>.',
+                    timeline_heading: "Education & Training Timeline",
+                    tl1_title: "ITRI & Mentor Dual-Track Training (2026–2027)",
+                    tl1_desc: "184 hrs of AI cybersecurity practice + 15 hrs/week of data science projects.",
+                    tl2_title: "NKUST｜Marine Leisure Management",
+                    tl2_desc: "Earned degree along with maritime safety certifications and field experience.",
+                    tl3_title: "Fontys University of Applied Sciences (Netherlands)",
+                    tl3_desc: "3 years of ICT coursework establishing software architecture and data logic.",
+                    tl4_title: "English Language Studies (Canada)",
+                    tl4_desc: "Global perspective and technical documentation proficiency (IELTS 6.0).",
+                    exp_title: "Contribution｜Offshore Data Vision & Active Projects",
+                    exp1_title: 'Marine Survey & Offshore Field Experience<br><span style="font-size: 0.92rem; color: var(--accent-cyan); font-weight: 600;">EGST Taiwan / New Taima Ferry</span>',
+                    exp1_desc: "During my internships as an engineering intern and offshore service trainee, I participated directly in marine operations, instrument deployment, and on-site data collection. This hands-on exposure helps me understand physical hardware constraints, harsh field environments, and real-world data pipelines far better than a purely software background.",
+                    exp1_t1: "Precision Instrument Setup",
+                    exp1_t2: "Offshore Data Acquisition",
+                    exp1_t3: "Real-World Data Pipeline",
+                    exp2_title: "Dual-Track Project Roadmap (2026–2027)",
+                    exp2_desc: "Advancing two parallel tracks: developing AI-assisted cybersecurity POCs in the ITRI bootcamp, and building three progressive data science deliverables under mentor guidance—culminating in practical maritime-domain analytics tools.",
+                    phase1: "<strong>Data Collection & Database (Web Scraping)</strong>Automated data ingestion and structured storage design",
+                    phase2: "<strong>Structured Data Analysis</strong>Data cleaning, exploratory analysis, and key metric insights",
+                    phase3: "<strong>Data Science Application</strong>Marine-domain analytical tools with practical real-world value",
+                    pf_title: "Learning Projects",
+                    pf_link: "View Project",
+                    pf1_type: "Gaming Utility",
+                    pf1_pill: "Project 01",
+                    pf1_title: "POE2 All-in-One Helper",
+                    pf1_desc: "A practical companion tool designed for Path of Exile 2 players, integrating lookup, calculation, and information organization features to enhance gameplay efficiency.",
+                    pf1_t1: "Tool Development",
+                    pf1_t2: "Info Aggregation",
+                    pf1_t3: "UI Design",
+                    pf2_type: "Network Monitoring & 3D Viz",
+                    pf2_pill: "Project 02",
+                    pf2_title: "Stability & Network Analysis — ASUS RT-BE82U 3D Interactive Monitor",
+                    pf2_desc: "Combines ASUS RT-BE82U router metrics with an interactive 3D visualization interface to monitor real-time network stability, traffic, and anomaly indicators.",
+                    pf2_t1: "3D Visualization",
+                    pf2_t2: "Stability Analysis",
+                    pf2_t3: "Monitoring Dashboard",
+                    pf3_type: "Office Automation",
+                    pf3_pill: "Project 03",
+                    pf3_title: "Fixed-Format Excel Template & Batch Export Tool",
+                    pf3_desc: "Streamlines repetitive manual reporting by automatically mapping data into fixed Excel templates with batch export capabilities, minimizing copy-paste errors.",
+                    pf3_t1: "Excel Automation",
+                    pf3_t2: "Batch Processing",
+                    pf3_t3: "Workflow Efficiency",
+                    pf4_type: "Security & Privacy",
+                    pf4_pill: "Project 04",
+                    pf4_title: "Offline PII De-identifier",
+                    pf4_desc: "An offline-first tool for de-identifying personally identifiable information (PII), preventing sensitive data leaks during cloud uploads while supporting privacy compliance.",
+                    pf4_t1: "Offline Processing",
+                    pf4_t2: "PII De-identification",
+                    pf4_t3: "Data Privacy",
+                    skills_title: "Skills & Work Style",
+                    sk1_title: "Programming & Systems Thinking",
+                    sk1_desc: "Foundations in C++, C#, and Python, with strengths in understanding system architecture, modular decomposition, and data flow logic.",
+                    sk1_t4: "Architecture & Modularity",
+                    sk2_title: "AI Security & Defense (In Training)",
+                    sk2_desc: "Covering network security fundamentals (TCP/IP, firewalls, VPN, cryptography; aligned with ISC2 CC), AI threat modeling, access control, AI governance (CompTIA AI Essentials, SecAI+), and AI Agent workflow design.",
+                    sk2_t1: "ISC2 CC Aligned",
+                    sk2_t2: "SecAI+ / Governance",
+                    sk2_t3: "Threat Modeling",
+                    sk2_t4: "AI Agent Workflows",
+                    sk3_title: "Data Engineering & Analysis (Active)",
+                    sk3_desc: "Web scraping and database construction, data cleaning and governance, structured data analysis, and applied data science systems.",
+                    sk3_t1: "Web Scraping",
+                    sk3_t2: "Database Design",
+                    sk3_t3: "Data Governance",
+                    sk3_t4: "App Development",
+                    sk4_title: "Work Style",
+                    sk4_desc: "Clear-minded and able to sustain deep focus on complex tasks. When facing unfamiliar challenges, I break down the problem architecture independently first, then collaborate and iterate with teammates to converge on practical solutions.",
+                    sk4_t1: "Deep Focus",
+                    sk4_t2: "Independent Breakdown",
+                    sk4_t3: "Collaborative Synthesis",
+                    ct_title: "Let's Connect & Collaborate",
+                    ct_desc: 'Currently seeking <strong style="color: var(--text-primary);">Junior Cybersecurity Engineer</strong>, <strong style="color: var(--text-primary);">AI Data Analyst / Project Assistant</strong>, and <strong style="color: var(--text-primary);">IT Systems roles</strong>. Also open to collaborations on <strong style="color: var(--text-primary);">web scraping</strong>, <strong style="color: var(--text-primary);">data wrangling</strong>, or <strong style="color: var(--text-primary);">maritime data analysis projects</strong>.',
+                    ct_t1: "Junior Security Engineer",
+                    ct_t2: "AI Data / Project Assistant",
+                    ct_t3: "Scraping & Maritime Data",
+                    ct_linkedin: "Visit My LinkedIn",
+                    f_name_label: "Your Name / Organization",
+                    f_name_ph: "e.g., Alex Chen / Tech Corp",
+                    f_email_label: "Email or Contact Info",
+                    f_email_ph: "e.g., name@example.com",
+                    f_msg_label: "Message",
+                    f_msg_ph: "Feel free to share role details, project scope, or topics to discuss...",
+                    f_submit: "Copy Message & Prepare to Send",
+                    footer_text: "Hao-Yu Chang. Built with vanilla HTML / CSS / JavaScript.",
+                    toast_lang: "Switched to English",
+                    toast_theme_dark: "Switched to dark ocean-tech mode",
+                    toast_theme_light: "Switched to light reading mode",
+                    toast_form_err: "Please fill in your name, contact info, and message.",
+                    toast_form_ok: "Message copied! You can paste it directly into your email or chat app.",
+                    toast_form_fallback: "Form submitted. Thank you for reaching out!",
+                    toast_bgm_on: "Background music playing",
+                    toast_bgm_off: "Background music paused",
+                    toast_bgm_err: "Unable to play audio. Please verify the URL is a valid audio file."
+                }
+            };
+
+            let currentLang = localStorage.getItem('haoyu-lang') || 'zh';
+
+            // 1. 自動更新頁尾年份
+            const yearEl = document.getElementById('currentYear');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // 2. 通知提示框輔助函式 (不使用 alert)
+            const toastEl = document.getElementById('toast');
+            let toastTimer = null;
+            function showToast(message) {
+                if (!toastEl) return;
+                toastEl.textContent = message;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.remove('show');
+                }, 3200);
+            }
+
+            // 2.5 套用語言切換函式
+            const langToggle = document.getElementById('langToggle');
+            const langLabel = document.getElementById('langLabel');
+            function applyLanguage(lang, showNotice = false) {
+                const dict = i18n[lang] || i18n.zh;
+                currentLang = lang;
+                localStorage.setItem('haoyu-lang', lang);
+                document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-Hant');
+                document.title = dict.page_title;
+
+                if (langLabel) {
+                    langLabel.textContent = lang === 'zh' ? 'EN' : '中文';
+                }
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict[key] !== undefined) {
+                        el.textContent = dict[key];
+                    }
+                });
+
+                document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-html');
+                    if (dict[key] !== undefined) {
+                        el.innerHTML = dict[key];
+                    }
+                });
+
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-placeholder');
+                    if (dict[key] !== undefined) {
+                        el.setAttribute('placeholder', dict[key]);
+                    }
+                });
+
+                if (showNotice) {
+                    showToast(dict.toast_lang);
+                }
+            }
+
+            if (currentLang === 'en') {
+                applyLanguage('en', false);
+            }
+
+            if (langToggle) {
+                langToggle.addEventListener('click', () => {
+                    const nextLang = currentLang === 'zh' ? 'en' : 'zh';
+                    applyLanguage(nextLang, true);
+                });
+            }
+
+            // 2.8 背景音樂 (BGM) 播放與暫停控制
+            const bgmAudio = document.getElementById('bgmAudio');
+            const bgmToggle = document.getElementById('bgmToggle');
+            const bgmIconOn = document.getElementById('bgmIconOn');
+            const bgmIconOff = document.getElementById('bgmIconOff');
+
+            function updateBgmUI(isPlaying) {
+                if (!bgmToggle || !bgmIconOn || !bgmIconOff) return;
+                bgmToggle.classList.toggle('playing', isPlaying);
+                bgmToggle.setAttribute('aria-pressed', String(isPlaying));
+                bgmIconOn.style.display = isPlaying ? 'block' : 'none';
+                bgmIconOff.style.display = isPlaying ? 'none' : 'block';
+            }
+
+            if (bgmAudio && bgmToggle) {
+                bgmAudio.volume = 0.4;
+                bgmToggle.addEventListener('click', () => {
+                    const dict = i18n[currentLang];
+                    // 若目前為暫停或靜音，則解除靜音並播放
+                    if (bgmAudio.paused || bgmAudio.muted) {
+                        bgmAudio.muted = false;
+                        bgmAudio.play().then(() => {
+                            updateBgmUI(true);
+                            showToast(dict.toast_bgm_on);
+                        }).catch(() => {
+                            updateBgmUI(false);
+                            showToast(dict.toast_bgm_err);
+                        });
+                    } else {
+                        // 點擊時同時靜音並暫停播放
+                        bgmAudio.muted = true;
+                        bgmAudio.pause();
+                        updateBgmUI(false);
+                        showToast(dict.toast_bgm_off);
+                    }
+                });
+            }
+
+            // 3. 深色 / 淺色主題切換
+            const themeToggle = document.getElementById('themeToggle');
+            const htmlEl = document.documentElement;
+            const savedTheme = localStorage.getItem('haoyu-theme');
+            if (savedTheme) {
+                htmlEl.setAttribute('data-theme', savedTheme);
+            }
+
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    const current = htmlEl.getAttribute('data-theme');
+                    const next = current === 'dark' ? 'light' : 'dark';
+                    htmlEl.setAttribute('data-theme', next);
+                    localStorage.setItem('haoyu-theme', next);
+                    const dict = i18n[currentLang];
+                    showToast(next === 'dark' ? dict.toast_theme_dark : dict.toast_theme_light);
+                });
+            }
+
+            // 4. 行動版導覽選單展開與自動收合
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (menuToggle && mobileMenu) {
+                menuToggle.addEventListener('click', () => {
+                    const isOpen = mobileMenu.classList.toggle('open');
+                    menuToggle.setAttribute('aria-expanded', String(isOpen));
+                });
+
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.remove('open');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+
+            // 5. 捲動淡入動畫 (IntersectionObserver)
+            const revealElements = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.12
+                });
+
+                revealElements.forEach(el => observer.observe(el));
+            } else {
+                revealElements.forEach(el => el.classList.add('visible'));
+            }
+
+            // 6. 聯絡表單互動（純前端：驗證並複製訊息到剪貼簿，方便貼上寄送）
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('senderName').value.trim();
+                    const email = document.getElementById('senderEmail').value.trim();
+                    const message = document.getElementById('senderMessage').value.trim();
+
+                    const dict = i18n[currentLang];
+                    if (!name || !email || !message) {
+                        showToast(dict.toast_form_err);
+                        return;
+                    }
+
+                    const formattedText = currentLang === 'en'
+                        ? `[Website Contact Message]\nName / Org: ${name}\nContact: ${email}\nMessage:\n${message}`
+                        : `【網站聯繫訊息】\n稱呼／單位：${name}\n聯絡方式：${email}\n內容：\n${message}`;
+
+                    // 使用相容性高的 execCommand 複製文字
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = formattedText;
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+
+                    try {
+                        document.execCommand('copy');
+                        showToast(dict.toast_form_ok);
+                        contactForm.reset();
+                    } catch (err) {
+                        showToast(dict.toast_form_fallback);
+                    } finally {
+                        document.body.removeChild(tempInput);
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
